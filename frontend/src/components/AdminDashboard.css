@@ -1,0 +1,105 @@
+/* frontend/src/components/AdminDashboard.css */
+
+.admin-panel-container {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Modern Search Bar Container with Integrated SVG Icon */
+.search-wrapper {
+  position: relative;
+  flex: 1;
+  min-width: 280px;
+}
+
+.search-wrapper input {
+  width: 100%;
+  padding: 16px 20px 16px 50px; /* Left padding makes room for the icon */
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  font-size: 15px;
+  box-shadow: var(--card-shadow);
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.search-wrapper input:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 4px rgba(124, 77, 255, 0.1), var(--card-shadow);
+}
+
+.search-icon-svg {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  pointer-events: none;
+  transition: var(--transition-smooth);
+}
+
+.search-wrapper input:focus + .search-icon-svg {
+  color: var(--accent-purple);
+}
+
+/* User Role and Rating Status Badges */
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.badge-admin { background: rgba(231, 76, 60, 0.1); color: #e74c3c; }
+.badge-owner { background: rgba(91, 80, 161, 0.1); color: #5b50a1; }
+.badge-user { background: rgba(0, 188, 212, 0.1); color: #00bcd4; }
+
+.rating-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.03);
+  color: var(--text-main);
+}
+
+[data-theme='dark'] .rating-badge {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.rating-badge.has-value {
+  background: rgba(255, 179, 0, 0.1);
+  color: #ff8f00;
+}
+
+/* Twin Grid Table Layout Splitter */
+.admin-tables-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.interactive-header-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sort-indicator-arrow {
+  font-size: 11px;
+  opacity: 0.6;
+  transition: var(--transition-smooth);
+}

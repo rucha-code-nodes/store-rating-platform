@@ -1,0 +1,221 @@
+
+
+
+/* frontend/src/components/Dashboard.css */
+
+.dashboard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 20px; /* Gives the dashboard breathable layout margins */
+}
+
+/* --- NEW: Dashboard Header Layout --- */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 15px;
+}
+
+.dashboard-header h2 {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* --- NEW: Action Buttons (Add User, Add Store, Logout) --- */
+.action-btn {
+  background: var(--accent-purple);
+  color: var(--text-white);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.action-btn:hover {
+  background: var(--bg-sidebar);
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+.logout-btn {
+  background: #e74c3c;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.logout-btn:hover {
+  opacity: 0.9;
+}
+
+/* --- Core Metrics Row --- */
+.metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+.metric-card {
+  background: var(--bg-secondary);
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+  color: white;
+}
+.unique-purple { background: linear-gradient(135deg, #7c4dff, #5b50a1); }
+.accent-gradient { background: linear-gradient(135deg, #00bcd4, #0097a7); }
+.gold-gradient { background: linear-gradient(135deg, #ffb300, #ff8f00); }
+
+.metric-card h3 { font-size: 16px; opacity: 0.9; margin-bottom: 10px; }
+.metric-card p { font-size: 28px; font-weight: bold; }
+
+/* --- Filter & Action Alignment Bar --- */
+.filter-bar {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  flex-wrap: wrap; /* Keeps it responsive on smaller or tablet windows */
+}
+
+.filter-bar input {
+  flex: 1;
+  min-width: 250px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.filter-bar input:focus {
+  border-color: var(--accent-purple);
+}
+
+/* --- Tables & Lists --- */
+.table-container {
+  background: var(--bg-secondary);
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: var(--card-shadow);
+}
+.table-container h3 { 
+  margin-bottom: 18px; 
+  color: var(--text-main);
+  font-size: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  color: var(--text-main);
+}
+
+/* --- NEW: Interactive Sort Headers --- */
+th { 
+  cursor: pointer; 
+  background: rgba(0, 0, 0, 0.02); 
+  font-weight: 600;
+  user-select: none; /* Prevents text highlighting while rapidly clicking sort */
+  transition: background-color 0.2s;
+}
+
+th:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--accent-purple);
+}
+
+/* Dark theme specific override adjustments for borders */
+[data-theme='dark'] th, 
+[data-theme='dark'] td {
+  border-bottom: 1px solid #333;
+}
+[data-theme='dark'] th {
+  background: rgba(255, 255, 255, 0.03);
+}
+[data-theme='dark'] th:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+
+/* --- Modal Backdrop Overlays --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: var(--bg-secondary);
+  padding: 30px;
+  border-radius: 8px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: var(--card-shadow);
+  color: var(--text-main);
+}
+
+.modal-content h3 {
+  margin-bottom: 20px;
+}
+
+.modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.modal-content input, 
+.modal-content select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-main);
+  outline: none;
+}
+
+.modal-content input:focus {
+  border-color: var(--accent-purple);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* Error message styling */
+.error-message {
+  color: #e74c3c;
+  background: rgba(231, 76, 60, 0.1);
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}

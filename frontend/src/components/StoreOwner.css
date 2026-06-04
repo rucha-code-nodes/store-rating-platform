@@ -1,0 +1,172 @@
+/* frontend/src/components/StoreOwner.css */
+
+/* Tab Switching Modern Segmented Control Row */
+.store-tab-row {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-secondary);
+  padding: 6px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+  width: fit-content;
+  margin-bottom: 30px;
+}
+
+.store-tab-btn {
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: transparent;
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+
+.store-tab-btn.active {
+  background: var(--bg-sidebar);
+  color: var(--text-white);
+  box-shadow: 0 4px 12px rgba(91, 80, 161, 0.2);
+}
+
+/* Enhanced Visual Meta Splitter Widget Grid */
+.store-grid-layout {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+}
+
+@media (max-width: 1100px) {
+  .store-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Secondary Rating Distribution Breakdown Widgets (Matches the right donut panel style in image_d78143.png) */
+.analytics-sidebar-card {
+  background: var(--bg-secondary);
+  padding: 30px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.analytics-sidebar-card h4 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.3px;
+}
+
+.distribution-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.distribution-label {
+  font-size: 13px;
+  font-weight: 600;
+  min-width: 45px;
+  color: var(--text-muted);
+}
+
+.distribution-bar-bg {
+  flex: 1;
+  height: 8px;
+  background: var(--bg-primary);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.distribution-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-purple), var(--bg-sidebar));
+  border-radius: 10px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Text & Sentiment Feeds Badging Pill Components */
+.sentiment-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sentiment-high { background: rgba(0, 203, 214, 0.1); color: #0097a7; }
+.sentiment-low { background: rgba(255, 77, 77, 0.1); color: #ff4d4d; }
+
+/* Custom Form Containment Styling Layout blocks */
+.security-card-wrapper {
+  background: var(--bg-secondary);
+  padding: 35px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  max-width: 550px;
+}
+
+.security-card-wrapper h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.security-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+
+.form-group-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form-group-block label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group-block input {
+  padding: 14px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: var(--radius-md);
+  background: var(--bg-primary);
+  color: var(--text-main);
+  font-size: 15px;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.form-group-block input:focus {
+  border-color: var(--accent-purple);
+  background: var(--bg-secondary);
+  box-shadow: 0 0 0 4px rgba(124, 77, 255, 0.08);
+}
+
+/* Alert Notification Overrides */
+.banner-message {
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+

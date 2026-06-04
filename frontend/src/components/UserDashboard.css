@@ -1,0 +1,129 @@
+/* frontend/src/components/UserDashboard.css */
+
+/* Core Container Enhancements */
+.user-portal-container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Quick Metrics Strip */
+.user-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 5px;
+}
+
+.summary-mini-card {
+  background: var(--bg-secondary);
+  padding: 20px 24px;
+  border-radius: var(--radius-md);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-left: 4px solid var(--accent-purple);
+}
+
+.summary-mini-card.total-stores {
+  border-left-color: var(--accent-blue);
+}
+
+.mini-card-icon {
+  font-size: 24px;
+  background: var(--bg-primary);
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+}
+
+.mini-card-info h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.mini-card-info p {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Star Matrix Button Custom Layout styling */
+.action-matrix-cell {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.matrix-star-btn {
+  border: none;
+  background: var(--bg-primary);
+  color: var(--text-main);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.matrix-star-btn:hover {
+  background: #e1d8ff;
+  color: var(--accent-purple);
+  transform: scale(1.1);
+}
+
+.matrix-star-btn.active-rating {
+  background: linear-gradient(135deg, var(--accent-purple), var(--bg-sidebar));
+  color: var(--text-white) !important;
+  box-shadow: 0 4px 10px rgba(124, 77, 255, 0.3);
+}
+
+/* Interactive Column Badging */
+.rating-pill-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme='dark'] .rating-pill-display {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.rating-pill-display.assigned {
+  background: rgba(124, 77, 255, 0.08);
+  color: var(--accent-purple);
+}
+
+.rating-pill-display.unassigned {
+  background: rgba(0, 0, 0, 0.02);
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 13px;
+}
+
+/* Dynamic Live Info Row Highlight animations */
+.live-row-entry td {
+  transition: var(--transition-smooth);
+}
+
+.live-row-entry:hover td {
+  background: rgba(124, 77, 255, 0.015) !important;
+}

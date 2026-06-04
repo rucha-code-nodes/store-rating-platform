@@ -1,0 +1,280 @@
+:root {
+  --bg-primary: #f5f6fa;
+  --bg-secondary: #ffffff;
+  --bg-sidebar: #5b50a1;
+  --text-main: #333333;
+  --text-muted: #888888;
+  --text-white: #ffffff;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  --accent-blue: #00bcd4;
+  --accent-purple: #7c4dff;
+}
+
+[data-theme='dark'] {
+  --bg-primary: #121212;
+  --bg-secondary: #1e1e1e;
+  --bg-sidebar: #2d2654;
+  --text-main: #f5f5f5;
+  --text-muted: #aaaaaa;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  transition: background-color 0.3s elements, color 0.3s;
+}
+
+
+
+/* frontend/src/components/Auth.css */
+
+/* --- Fixed Sticky Navigation Header --- */
+.landing-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background-color: var(--bg-secondary);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  z-index: 2000;
+}
+
+.landing-logo {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent-purple);
+  text-decoration: none;
+}
+
+.landing-nav-links {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+}
+
+.landing-nav-links a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.landing-nav-links a:hover {
+  color: var(--accent-purple);
+}
+
+/* --- Container split split-screen layout framework --- */
+.auth-page-container {
+  padding-top: 70px; /* Prevents sticky navbar from overlapping text fields */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-split-hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  flex: 1;
+  min-height: calc(100vh - 70px);
+}
+
+@media (max-width: 968px) {
+  .auth-split-hero {
+    grid-template-columns: 1fr;
+  }
+  .about-marketing-pane {
+    display: none; /* Safely hides text clutter on small smartphones */
+  }
+}
+
+/* --- Left Pane: About Us Visual Workspace Story Section --- */
+.about-marketing-pane {
+  background-color: var(--bg-primary);
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Modern text overlay layer injected into the background grid */
+.about-marketing-pane::before {
+  content: "LEXA DIRECTORY CONTRACT INDEX RATINGS";
+  position: absolute;
+  font-size: 90px;
+  font-weight: 900;
+  color: rgba(91, 80, 161, 0.03); /* Subtle, crisp backdrop statement */
+  line-height: 0.9;
+  bottom: 10%;
+  left: -5%;
+  width: 120%;
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-theme='dark'] .about-marketing-pane::before {
+  color: rgba(255, 255, 255, 0.015);
+}
+
+.about-content-box {
+  position: relative;
+  z-index: 5;
+  max-width: 520px;
+}
+
+.about-content-box h1 {
+  font-size: 42px;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.about-content-box h1 span {
+  color: var(--accent-purple);
+}
+
+.about-content-box p {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* --- Right Pane: Compact Authentication Interactive Node --- */
+.auth-form-pane {
+  background-color: var(--bg-secondary);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  border-left: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+[data-theme='dark'] .auth-form-pane {
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+
+/* Clean, Balanced Form Group Structures */
+.auth-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+.auth-input-group label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.auth-card input,
+.auth-card textarea {
+  width: 100%;
+  padding: 11px 14px; /* Fixed: Scaled compact density padding */
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.auth-card textarea {
+  resize: none;
+  height: 65px; /* Fixed: Decreased structural height to look proportional */
+}
+
+.auth-card input:focus,
+.auth-card textarea:focus {
+  border-color: var(--accent-purple);
+  background-color: var(--bg-secondary);
+}
+
+.input-hint-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 2px;
+}
+
+/* FIXED: Button proportions brought down to matching compact bounds */
+.auth-btn {
+  width: 100%;
+  padding: 12px; 
+  background-color: var(--bg-sidebar); /* Strictly preserves your purple choice */
+  color: var(--text-white);
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  margin-top: 5px;
+  margin-bottom: 15px;
+}
+
+.auth-btn:hover {
+  opacity: 0.9;
+}
+
+.auth-footer-link {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.auth-footer-link a {
+  color: var(--accent-purple);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-footer-link a:hover {
+  text-decoration: underline;
+}
+
+.error-alert {
+  background: #ffe6e6;
+  color: #cc0000;
+  padding: 10px 14px;
+  margin-bottom: 15px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
