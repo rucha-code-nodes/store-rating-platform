@@ -272,6 +272,7 @@ yarn-error.log
 
 # 3. Folder Structure Section
 
+```text
 FULLSTACK-INTERN-CODING-CHALLENGE
 │
 ├── backend
@@ -316,4 +317,4 @@ FULLSTACK-INTERN-CODING-CHALLENGE
 │
 ├── README.md
 └── .gitignore
-
+```
