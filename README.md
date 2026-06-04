@@ -10,7 +10,6 @@ Built as part of a Full Stack Intern Coding Challenge using React.js, Express.js
 ---
 
 ## Features
-
 ### System Administrator
 
 - Add new users (Admin, User, Store Owner)
