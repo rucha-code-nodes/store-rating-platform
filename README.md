@@ -271,31 +271,50 @@ yarn-error.log
 
 ---
 
-# 3. Folder Structure Section (Optional but Professional)
+# 3. Folder Structure Section
 
-Add to README:
-
-```md
-## Project Structure
-
-store-rating-platform/
-
-├── backend/
-│   ├── controllers/
-│   ├── middleware/
-│   ├── models/
-│   ├── routes/
+FULLSTACK-INTERN-CODING-CHALLENGE
+│
+├── backend
+│   ├── config
+│   │   ├── db.js
+│   │   └── schema.sql
+│   │
+│   ├── controllers
+│   │   ├── adminController.js
+│   │   ├── authController.js
+│   │   ├── storeController.js
+│   │   └── userController.js
+│   │
+│   ├── middleware
+│   │   └── auth.js
+│   │
+│   ├── models
+│   │   └── index.js
+│   │
+│   ├── .env.example
+│   ├── package.json
+│   ├── package-lock.json
 │   └── server.js
 │
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── pages/
-│   │   ├── components/
-│   │   └── App.js
+├── frontend
+│   ├── public
+│   │
+│   ├── src
+│   │   ├── components
+│   │   │   ├── AdminDashboard.jsx
+│   │   │   ├── StoreOwnerDashboard.jsx
+│   │   │   ├── UserDashboard.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Signup.jsx
+│   │   │   ├── Layout.jsx
+│   │   │   └── *.css
+│   │   │
+│   │   └── App.jsx
+│   │
+│   ├── package.json
+│   └── package-lock.json
 │
-├── database.sql
 ├── README.md
 └── .gitignore
-```
 
